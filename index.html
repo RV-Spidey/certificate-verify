@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Certificate Verified</title>
+  <meta name="theme-color" content="#0b1220" />
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0a2a3a;
+      --card:#0f1b2d;
+      --text:#eaf2ff;
+      --muted:#9db0d0;
+      --accent:#61f2c2;
+      --accent2:#7aa7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(122,167,255,.35), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, rgba(97,242,194,.22), transparent 55%),
+        radial-gradient(700px 500px at 50% 90%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(140deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* floating blobs */
+    .blob{
+      position:fixed; inset:auto;
+      width:420px; height:420px;
+      filter: blur(28px);
+      opacity:.55;
+      border-radius: 999px;
+      z-index:-1;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob.b1{left:-140px; top:-120px; background: radial-gradient(circle at 30% 30%, #7aa7ff, transparent 65%);}
+    .blob.b2{right:-180px; top:160px; background: radial-gradient(circle at 40% 40%, #61f2c2, transparent 65%); animation-duration: 14s;}
+    .blob.b3{left:30%; bottom:-220px; background: radial-gradient(circle at 50% 40%, #b67bff, transparent 65%); animation-duration: 16s;}
+
+    @keyframes drift{
+      from{transform: translate3d(0,0,0) scale(1)}
+      to  {transform: translate3d(20px, -18px, 0) scale(1.05)}
+    }
+
+    .wrap{
+      width:min(1100px, 92vw);
+      margin: 42px auto 56px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .hero{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding: 22px 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width: 260px;
+    }
+
+    .badge{
+      width:54px; height:54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(97,242,194,.22), rgba(122,167,255,.18));
+      border:1px solid rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .badge::after{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background: conic-gradient(from 90deg, rgba(97,242,194,.0), rgba(97,242,194,.42), rgba(122,167,255,.0));
+      animation: spin 2.8s linear infinite;
+    }
+    @keyframes spin{to{transform: rotate(360deg)}}
+    .badge svg{position:relative; z-index:1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));}
+
+    h1{
+      margin:0;
+      font-size: clamp(18px, 2.2vw, 24px);
+      letter-spacing: .2px;
+    }
+    .sub{
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pillrow{
+      display:flex; flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(15,27,45,.45);
+      color: var(--text);
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(97,242,194,.15);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:1}
+      50%{transform:scale(1.2); opacity:.75}
+    }
+
+    .viewerCard{
+      padding: 14px;
+      border-radius: var(--radius);
+      background: rgba(15,27,45,.55);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .viewerTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 6px 4px 12px;
+    }
+    .viewerTop .title{
+      font-weight: 600;
+      letter-spacing:.2px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .viewerTop .title small{
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .btns{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(97,242,194,.18), rgba(122,167,255,.14));
+      border: 1px solid rgba(255,255,255,.14);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); filter: brightness(1.05);}
+    .btn:active{transform: translateY(0px); filter: brightness(.98);}
+
+    iframe{
+      width:100%;
+      height: min(74vh, 820px);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(0,0,0,.2);
+    }
+
+    .note{
+      margin: 10px 4px 0;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .note a{color: var(--accent2); text-decoration:none}
+    .note a:hover{text-decoration:underline}
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:20px;
+      transform: translateX(-50%);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(8,14,24,.72);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      font-size: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="left">
+        <div class="badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M20 7L10.5 16.5L4 10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Hurray! Your certificate is verified ✅</h1>
+          <p class="sub">Secure viewer loaded — you can open, download, or copy the certificate link.</p>
+        </div>
+      </div>
+
+      <div class="pillrow">
+        <div class="pill"><span class="dot"></span> Verification: Passed</div>
+        <div class="pill">Document: PDF</div>
+        <div class="pill" id="statusPill">Status: Loading…</div>
+      </div>
+    </section>
+
+    <section class="viewerCard">
+      <div class="viewerTop">
+        <div class="title">
+          Certificate Viewer <small>(embedded PDF)</small>
+        </div>
+        <div class="btns">
+          <button class="btn" id="openBtn" type="button">Open in new tab</button>
+          <button class="btn" id="downloadBtn" type="button">Download</button>
+          <button class="btn" id="copyBtn" type="button">Copy link</button>
+        </div>
+      </div>
+
+      <iframe
+        id="pdfFrame"
+        title="Verified Certificate PDF"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        src="https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf#view=FitH"
+      ></iframe>
+
+      <div class="note">
+        <span>If the PDF doesn’t render (some browsers block embeds), use “Open in new tab”.</span>
+        <span>Link: <a id="pdfLink" href="https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf" target="_blank" rel="noopener">Sprign_saidhu.pdf</a></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const PDF_URL = "https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf";
+
+    const statusPill = document.getElementById("statusPill");
+    const frame = document.getElementById("pdfFrame");
+    const toast = document.getElementById("toast");
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      window.open(PDF_URL, "_blank", "noopener");
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = PDF_URL;
+      a.download = "Sprign_saidhu.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PDF_URL);
+        showToast("Link copied!");
+      } catch {
+        // Fallback
+        const ta = document.createElement("textarea");
+        ta.value = PDF_URL;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Link copied!");
+      }
+    });
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1300);
+    }
+
+    // Update status pill when the iframe likely finished loading
+    frame.addEventListener("load", () => {
+      statusPill.textContent = "Status: Loaded";
+    });
+
+    // If it takes too long, hint at opening in new tab
+    setTimeout(() => {
+      if (statusPill.textContent.includes("Loading")) {
+        statusPill.textContent = "Status: If blank, click Open";
+      }
+    }, 4500);
+  </script>
+</body>
+</html>
