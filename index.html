@@ -7,22 +7,14 @@
   <meta name="theme-color" content="#0b1220" />
   <style>
     :root{
-      --bg1:#0b1220;
-      --bg2:#0a2a3a;
-      --card:#0f1b2d;
-      --text:#eaf2ff;
-      --muted:#9db0d0;
-      --accent:#61f2c2;
-      --accent2:#7aa7ff;
-      --shadow: 0 18px 60px rgba(0,0,0,.45);
-      --radius: 18px;
+      --bg1:#0b1220; --bg2:#0a2a3a; --card:#0f1b2d;
+      --text:#eaf2ff; --muted:#9db0d0; --accent:#61f2c2; --accent2:#7aa7ff;
+      --shadow: 0 18px 60px rgba(0,0,0,.45); --radius: 18px;
     }
     *{box-sizing:border-box}
     body{
-      margin:0;
-      min-height:100vh;
-      color:var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      margin:0; min-height:100vh; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       background:
         radial-gradient(1200px 700px at 20% 10%, rgba(122,167,255,.35), transparent 60%),
         radial-gradient(900px 600px at 80% 30%, rgba(97,242,194,.22), transparent 55%),
@@ -30,208 +22,79 @@
         linear-gradient(140deg, var(--bg1), var(--bg2));
       overflow-x:hidden;
     }
-
-    /* floating blobs */
-    .blob{
-      position:fixed; inset:auto;
-      width:420px; height:420px;
-      filter: blur(28px);
-      opacity:.55;
-      border-radius: 999px;
-      z-index:-1;
-      animation: drift 12s ease-in-out infinite alternate;
-    }
-    .blob.b1{left:-140px; top:-120px; background: radial-gradient(circle at 30% 30%, #7aa7ff, transparent 65%);}
-    .blob.b2{right:-180px; top:160px; background: radial-gradient(circle at 40% 40%, #61f2c2, transparent 65%); animation-duration: 14s;}
-    .blob.b3{left:30%; bottom:-220px; background: radial-gradient(circle at 50% 40%, #b67bff, transparent 65%); animation-duration: 16s;}
-
-    @keyframes drift{
-      from{transform: translate3d(0,0,0) scale(1)}
-      to  {transform: translate3d(20px, -18px, 0) scale(1.05)}
-    }
-
-    .wrap{
-      width:min(1100px, 92vw);
-      margin: 42px auto 56px;
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .hero{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:18px;
-      padding: 22px 22px;
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .left{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      min-width: 260px;
-    }
-
-    .badge{
-      width:54px; height:54px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(97,242,194,.22), rgba(122,167,255,.18));
-      border:1px solid rgba(255,255,255,.18);
-      display:grid;
-      place-items:center;
-      position:relative;
-      overflow:hidden;
-    }
-    .badge::after{
-      content:"";
-      position:absolute;
-      inset:-80px;
-      background: conic-gradient(from 90deg, rgba(97,242,194,.0), rgba(97,242,194,.42), rgba(122,167,255,.0));
-      animation: spin 2.8s linear infinite;
-    }
-    @keyframes spin{to{transform: rotate(360deg)}}
-    .badge svg{position:relative; z-index:1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));}
-
-    h1{
-      margin:0;
-      font-size: clamp(18px, 2.2vw, 24px);
-      letter-spacing: .2px;
-    }
-    .sub{
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .pillrow{
-      display:flex; flex-wrap:wrap;
-      gap:10px;
-      justify-content:flex-end;
-    }
-    .pill{
-      padding:10px 12px;
-      border-radius: 999px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(15,27,45,.45);
-      color: var(--text);
-      font-size: 12px;
-      display:flex;
-      align-items:center;
-      gap:8px;
-      user-select:none;
-      white-space:nowrap;
-    }
-    .dot{
-      width:8px; height:8px; border-radius:99px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(97,242,194,.15);
-      animation: pulse 1.4s ease-in-out infinite;
-    }
-    @keyframes pulse{
-      0%,100%{transform:scale(1); opacity:1}
-      50%{transform:scale(1.2); opacity:.75}
-    }
-
-    .viewerCard{
-      padding: 14px;
-      border-radius: var(--radius);
+    .wrap{width:min(1100px, 92vw); margin: 42px auto 56px; display:grid; gap:18px;}
+    .card{
+      padding: 18px; border-radius: var(--radius);
       background: rgba(15,27,45,.55);
       border: 1px solid rgba(255,255,255,.12);
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
     }
-    .viewerTop{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding: 6px 4px 12px;
+    .hero{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
+    .left{display:flex; align-items:center; gap:14px;}
+    .badge{
+      width:54px; height:54px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(97,242,194,.22), rgba(122,167,255,.18));
+      border:1px solid rgba(255,255,255,.18);
+      display:grid; place-items:center;
     }
-    .viewerTop .title{
-      font-weight: 600;
-      letter-spacing:.2px;
-      display:flex; align-items:center; gap:10px;
+    h1{margin:0; font-size: clamp(18px, 2.2vw, 24px);}
+    .sub{margin: 6px 0 0; color: var(--muted); font-size: 13px;}
+    .pills{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:10px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(15,27,45,.45);
+      font-size: 12px; display:flex; align-items:center; gap:8px;
+      white-space:nowrap;
     }
-    .viewerTop .title small{
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .btns{
-      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
-    }
+    .dot{width:8px; height:8px; border-radius:99px; background: var(--accent); box-shadow:0 0 0 4px rgba(97,242,194,.15);}
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:12px}
+    .btns{display:flex; gap:10px; flex-wrap:wrap}
     .btn{
-      appearance:none;
-      border:none;
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor:pointer;
-      font-weight: 600;
-      font-size: 12px;
-      color: var(--text);
+      appearance:none; border:none; cursor:pointer;
+      border-radius: 12px; padding: 10px 12px;
+      font-weight: 700; font-size: 12px; color: var(--text);
       background: linear-gradient(135deg, rgba(97,242,194,.18), rgba(122,167,255,.14));
       border: 1px solid rgba(255,255,255,.14);
       transition: transform .12s ease, filter .12s ease;
     }
     .btn:hover{transform: translateY(-1px); filter: brightness(1.05);}
     .btn:active{transform: translateY(0px); filter: brightness(.98);}
-
-    iframe{
-      width:100%;
-      height: min(74vh, 820px);
-      border: 1px solid rgba(255,255,255,.12);
+    .mini{font-weight:600; color:var(--muted); font-size:12px}
+    .viewer{
+      margin-top: 14px;
       border-radius: 14px;
-      background: rgba(0,0,0,.2);
-    }
-
-    .note{
-      margin: 10px 4px 0;
-      color: var(--muted);
-      font-size: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      overflow:auto;
+      -webkit-overflow-scrolling: touch;
+      height: min(74vh, 820px);
       display:flex;
-      justify-content:space-between;
-      gap:12px;
-      flex-wrap:wrap;
+      justify-content:center;
+      align-items:flex-start;
+      padding: 16px;
     }
+    canvas{max-width:100%; height:auto; border-radius: 10px;}
+    .note{margin-top:10px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
     .note a{color: var(--accent2); text-decoration:none}
     .note a:hover{text-decoration:underline}
-
     .toast{
-      position:fixed;
-      left:50%;
-      bottom:20px;
-      transform: translateX(-50%);
-      padding: 10px 14px;
-      border-radius: 999px;
+      position:fixed; left:50%; bottom:20px; transform: translateX(-50%);
+      padding: 10px 14px; border-radius: 999px;
       background: rgba(8,14,24,.72);
       border: 1px solid rgba(255,255,255,.14);
-      color: var(--text);
-      font-size: 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      opacity:0;
-      pointer-events:none;
-      transition: opacity .2s ease, transform .2s ease;
+      font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      opacity:0; pointer-events:none; transition: opacity .2s ease, transform .2s ease;
       backdrop-filter: blur(10px);
     }
-    .toast.show{
-      opacity:1;
-      transform: translateX(-50%) translateY(-4px);
-    }
+    .toast.show{opacity:1; transform: translateX(-50%) translateY(-4px);}
   </style>
 </head>
 
 <body>
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-
   <main class="wrap">
-    <section class="hero">
+    <section class="card hero">
       <div class="left">
         <div class="badge" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
@@ -240,52 +103,142 @@
         </div>
         <div>
           <h1>Hurray! Your certificate is verified ✅</h1>
-          <p class="sub">Secure viewer loaded — you can open, download, or copy the certificate link.</p>
+          <p class="sub">Mobile-friendly viewer (PDF.js) — consistent across phones.</p>
         </div>
       </div>
 
-      <div class="pillrow">
+      <div class="pills">
         <div class="pill"><span class="dot"></span> Verification: Passed</div>
         <div class="pill">Document: PDF</div>
         <div class="pill" id="statusPill">Status: Loading…</div>
       </div>
     </section>
 
-    <section class="viewerCard">
-      <div class="viewerTop">
-        <div class="title">
-          Certificate Viewer <small>(embedded PDF)</small>
+    <section class="card">
+      <div class="toolbar">
+        <div class="mini">
+          Page <span id="pageNum">–</span> / <span id="pageCount">–</span>
+          &nbsp;•&nbsp; Zoom <span id="zoomLabel">100%</span>
         </div>
         <div class="btns">
+          <button class="btn" id="prevBtn" type="button">Prev</button>
+          <button class="btn" id="nextBtn" type="button">Next</button>
+          <button class="btn" id="zoomOutBtn" type="button">Zoom −</button>
+          <button class="btn" id="zoomInBtn" type="button">Zoom +</button>
           <button class="btn" id="openBtn" type="button">Open in new tab</button>
           <button class="btn" id="downloadBtn" type="button">Download</button>
           <button class="btn" id="copyBtn" type="button">Copy link</button>
         </div>
       </div>
 
-      <iframe
-        id="pdfFrame"
-        title="Verified Certificate PDF"
-        loading="lazy"
-        referrerpolicy="no-referrer"
-        src="https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf#view=FitH"
-      ></iframe>
+      <div class="viewer" id="viewer">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
 
       <div class="note">
-        <span>If the PDF doesn’t render (some browsers block embeds), use “Open in new tab”.</span>
-        <span>Link: <a id="pdfLink" href="https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf" target="_blank" rel="noopener">Sprign_saidhu.pdf</a></span>
+        <span>If your server blocks cross-origin requests, you may need CORS enabled for the PDF.</span>
+        <span>Link: <a id="pdfLink" target="_blank" rel="noopener">Sprign_saidhu.pdf</a></span>
       </div>
     </section>
   </main>
 
   <div class="toast" id="toast">Copied!</div>
 
+  <!-- PDF.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.js"></script>
   <script>
     const PDF_URL = "https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf";
 
     const statusPill = document.getElementById("statusPill");
-    const frame = document.getElementById("pdfFrame");
+    const canvas = document.getElementById("pdfCanvas");
+    const ctx = canvas.getContext("2d");
     const toast = document.getElementById("toast");
+
+    const pageNumEl = document.getElementById("pageNum");
+    const pageCountEl = document.getElementById("pageCount");
+    const zoomLabelEl = document.getElementById("zoomLabel");
+
+    document.getElementById("pdfLink").href = PDF_URL;
+
+    // Configure worker
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.js";
+
+    let pdfDoc = null;
+    let pageNum = 1;
+    let scale = 1.15; // good default for mobile
+    let rendering = false;
+    let pendingPage = null;
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1300);
+    }
+
+    function setStatus(text){ statusPill.textContent = "Status: " + text; }
+
+    async function renderPage(num){
+      rendering = true;
+      setStatus("Rendering…");
+      const page = await pdfDoc.getPage(num);
+
+      // Fit to container width on mobile
+      const viewer = document.getElementById("viewer");
+      const viewport = page.getViewport({ scale: 1 });
+      const fitScale = Math.min((viewer.clientWidth - 32) / viewport.width, 2.2);
+      const usedScale = Math.max(scale, fitScale);
+
+      const vp = page.getViewport({ scale: usedScale });
+      canvas.width = Math.floor(vp.width);
+      canvas.height = Math.floor(vp.height);
+
+      const renderTask = page.render({ canvasContext: ctx, viewport: vp });
+      await renderTask.promise;
+
+      pageNumEl.textContent = num;
+      zoomLabelEl.textContent = Math.round(usedScale * 100) + "%";
+      rendering = false;
+      setStatus("Loaded");
+
+      if (pendingPage !== null){
+        const p = pendingPage;
+        pendingPage = null;
+        renderPage(p);
+      }
+    }
+
+    function queueRender(num){
+      if (rendering) pendingPage = num;
+      else renderPage(num);
+    }
+
+    function clampPage(n){
+      return Math.max(1, Math.min(n, pdfDoc.numPages));
+    }
+
+    // Buttons
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (!pdfDoc) return;
+      pageNum = clampPage(pageNum - 1);
+      queueRender(pageNum);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (!pdfDoc) return;
+      pageNum = clampPage(pageNum + 1);
+      queueRender(pageNum);
+    });
+
+    document.getElementById("zoomOutBtn").addEventListener("click", () => {
+      scale = Math.max(0.6, scale - 0.15);
+      if (pdfDoc) queueRender(pageNum);
+    });
+
+    document.getElementById("zoomInBtn").addEventListener("click", () => {
+      scale = Math.min(2.5, scale + 0.15);
+      if (pdfDoc) queueRender(pageNum);
+    });
 
     document.getElementById("openBtn").addEventListener("click", () => {
       window.open(PDF_URL, "_blank", "noopener");
@@ -305,7 +258,6 @@
         await navigator.clipboard.writeText(PDF_URL);
         showToast("Link copied!");
       } catch {
-        // Fallback
         const ta = document.createElement("textarea");
         ta.value = PDF_URL;
         document.body.appendChild(ta);
@@ -316,23 +268,28 @@
       }
     });
 
-    function showToast(msg){
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1300);
-    }
-
-    // Update status pill when the iframe likely finished loading
-    frame.addEventListener("load", () => {
-      statusPill.textContent = "Status: Loaded";
-    });
-
-    // If it takes too long, hint at opening in new tab
-    setTimeout(() => {
-      if (statusPill.textContent.includes("Loading")) {
-        statusPill.textContent = "Status: If blank, click Open";
+    // Load PDF
+    (async function init(){
+      try{
+        setStatus("Loading…");
+        const loadingTask = pdfjsLib.getDocument({ url: PDF_URL });
+        pdfDoc = await loadingTask.promise;
+        pageCountEl.textContent = pdfDoc.numPages;
+        pageNum = 1;
+        await renderPage(pageNum);
+      } catch (e){
+        console.error(e);
+        setStatus("Failed — open in new tab");
       }
-    }, 4500);
+    })();
+
+    // Re-render on resize (rotation)
+    let resizeT;
+    window.addEventListener("resize", () => {
+      if (!pdfDoc) return;
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => queueRender(pageNum), 180);
+    });
   </script>
 </body>
 </html>
