@@ -4,94 +4,36 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Certificate Verified</title>
-  <meta name="theme-color" content="#0b1220" />
   <style>
-    :root{
-      --bg1:#0b1220; --bg2:#0a2a3a; --card:#0f1b2d;
-      --text:#eaf2ff; --muted:#9db0d0; --accent:#61f2c2; --accent2:#7aa7ff;
-      --shadow: 0 18px 60px rgba(0,0,0,.45); --radius: 18px;
-    }
+    :root{--bg1:#0b1220;--bg2:#0a2a3a;--text:#eaf2ff;--muted:#9db0d0;--card:rgba(15,27,45,.55);--bd:rgba(255,255,255,.12);--r:18px}
     *{box-sizing:border-box}
-    body{
-      margin:0; min-height:100vh; color:var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
       background:
         radial-gradient(1200px 700px at 20% 10%, rgba(122,167,255,.35), transparent 60%),
         radial-gradient(900px 600px at 80% 30%, rgba(97,242,194,.22), transparent 55%),
-        radial-gradient(700px 500px at 50% 90%, rgba(255,255,255,.06), transparent 60%),
-        linear-gradient(140deg, var(--bg1), var(--bg2));
-      overflow-x:hidden;
+        linear-gradient(140deg,var(--bg1),var(--bg2));
     }
-    .wrap{width:min(1100px, 92vw); margin: 42px auto 56px; display:grid; gap:18px;}
-    .card{
-      padding: 18px; border-radius: var(--radius);
-      background: rgba(15,27,45,.55);
-      border: 1px solid rgba(255,255,255,.12);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
+    .wrap{width:min(1100px,92vw);margin:42px auto 56px;display:grid;gap:18px}
+    .card{padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(10px)}
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .left{display:flex;align-items:center;gap:14px}
+    .badge{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);
+      background:linear-gradient(135deg, rgba(97,242,194,.22), rgba(122,167,255,.18));
     }
-    .hero{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
-    .left{display:flex; align-items:center; gap:14px;}
-    .badge{
-      width:54px; height:54px; border-radius: 16px;
-      background: linear-gradient(135deg, rgba(97,242,194,.22), rgba(122,167,255,.18));
-      border:1px solid rgba(255,255,255,.18);
-      display:grid; place-items:center;
+    h1{margin:0;font-size:clamp(18px,2.2vw,24px)}
+    .sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;text-decoration:none;color:var(--text);font-weight:700;font-size:12px;
+      padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(135deg, rgba(97,242,194,.18), rgba(122,167,255,.14));
     }
-    h1{margin:0; font-size: clamp(18px, 2.2vw, 24px);}
-    .sub{margin: 6px 0 0; color: var(--muted); font-size: 13px;}
-    .pills{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
-    .pill{
-      padding:10px 12px; border-radius:999px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(15,27,45,.45);
-      font-size: 12px; display:flex; align-items:center; gap:8px;
-      white-space:nowrap;
-    }
-    .dot{width:8px; height:8px; border-radius:99px; background: var(--accent); box-shadow:0 0 0 4px rgba(97,242,194,.15);}
-    .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:12px}
-    .btns{display:flex; gap:10px; flex-wrap:wrap}
-    .btn{
-      appearance:none; border:none; cursor:pointer;
-      border-radius: 12px; padding: 10px 12px;
-      font-weight: 700; font-size: 12px; color: var(--text);
-      background: linear-gradient(135deg, rgba(97,242,194,.18), rgba(122,167,255,.14));
-      border: 1px solid rgba(255,255,255,.14);
-      transition: transform .12s ease, filter .12s ease;
-    }
-    .btn:hover{transform: translateY(-1px); filter: brightness(1.05);}
-    .btn:active{transform: translateY(0px); filter: brightness(.98);}
-    .mini{font-weight:600; color:var(--muted); font-size:12px}
-    .viewer{
-      margin-top: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(0,0,0,.18);
-      overflow:auto;
-      -webkit-overflow-scrolling: touch;
-      height: min(74vh, 820px);
-      display:flex;
-      justify-content:center;
-      align-items:flex-start;
-      padding: 16px;
-    }
-    canvas{max-width:100%; height:auto; border-radius: 10px;}
-    .note{margin-top:10px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-    .note a{color: var(--accent2); text-decoration:none}
+    .viewer{margin-top:14px;height:min(74vh,820px);border-radius:14px;border:1px solid var(--bd);overflow:hidden;background:rgba(0,0,0,.18)}
+    iframe{width:100%;height:100%;border:0}
+    .note{margin-top:10px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .note a{color:#7aa7ff;text-decoration:none}
     .note a:hover{text-decoration:underline}
-    .toast{
-      position:fixed; left:50%; bottom:20px; transform: translateX(-50%);
-      padding: 10px 14px; border-radius: 999px;
-      background: rgba(8,14,24,.72);
-      border: 1px solid rgba(255,255,255,.14);
-      font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      opacity:0; pointer-events:none; transition: opacity .2s ease, transform .2s ease;
-      backdrop-filter: blur(10px);
-    }
-    .toast.show{opacity:1; transform: translateX(-50%) translateY(-4px);}
   </style>
 </head>
-
 <body>
   <main class="wrap">
     <section class="card hero">
@@ -103,192 +45,46 @@
         </div>
         <div>
           <h1>Hurray! Your certificate is verified ✅</h1>
-          <p class="sub">Mobile-friendly viewer (PDF.js) — consistent across phones.</p>
+          <p class="sub">Mobile-friendly viewer (works even when iframe/PDF.js fails).</p>
         </div>
       </div>
 
-      <div class="pills">
-        <div class="pill"><span class="dot"></span> Verification: Passed</div>
-        <div class="pill">Document: PDF</div>
-        <div class="pill" id="statusPill">Status: Loading…</div>
+      <div class="btns">
+        <a class="btn" id="openBtn" target="_blank" rel="noopener">Open in new tab</a>
+        <a class="btn" id="downloadBtn" download>Download</a>
+        <a class="btn" id="copyBtn" href="javascript:void(0)">Copy link</a>
       </div>
     </section>
 
     <section class="card">
-      <div class="toolbar">
-        <div class="mini">
-          Page <span id="pageNum">–</span> / <span id="pageCount">–</span>
-          &nbsp;•&nbsp; Zoom <span id="zoomLabel">100%</span>
-        </div>
-        <div class="btns">
-          <button class="btn" id="prevBtn" type="button">Prev</button>
-          <button class="btn" id="nextBtn" type="button">Next</button>
-          <button class="btn" id="zoomOutBtn" type="button">Zoom −</button>
-          <button class="btn" id="zoomInBtn" type="button">Zoom +</button>
-          <button class="btn" id="openBtn" type="button">Open in new tab</button>
-          <button class="btn" id="downloadBtn" type="button">Download</button>
-          <button class="btn" id="copyBtn" type="button">Copy link</button>
-        </div>
-      </div>
-
-      <div class="viewer" id="viewer">
-        <canvas id="pdfCanvas"></canvas>
+      <div class="viewer">
+        <!-- Google viewer embed (best mobile compatibility) -->
+        <iframe id="pdfFrame" title="Certificate PDF"></iframe>
       </div>
 
       <div class="note">
-        <span>If your server blocks cross-origin requests, you may need CORS enabled for the PDF.</span>
-        <span>Link: <a id="pdfLink" target="_blank" rel="noopener">Sprign_saidhu.pdf</a></span>
+        <span>If embed ever fails, “Open in new tab” will still work.</span>
+        <span>Link: <a id="plainLink" target="_blank" rel="noopener">Sprign_saidhu.pdf</a></span>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast">Copied!</div>
-
-  <!-- PDF.js (CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.js"></script>
   <script>
     const PDF_URL = "https://pub-3e00f49622064202a04c19fb33ee2976.r2.dev/7593047890/Sprign_saidhu.pdf";
+    const GVIEW = "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(PDF_URL);
 
-    const statusPill = document.getElementById("statusPill");
-    const canvas = document.getElementById("pdfCanvas");
-    const ctx = canvas.getContext("2d");
-    const toast = document.getElementById("toast");
-
-    const pageNumEl = document.getElementById("pageNum");
-    const pageCountEl = document.getElementById("pageCount");
-    const zoomLabelEl = document.getElementById("zoomLabel");
-
-    document.getElementById("pdfLink").href = PDF_URL;
-
-    // Configure worker
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.js";
-
-    let pdfDoc = null;
-    let pageNum = 1;
-    let scale = 1.15; // good default for mobile
-    let rendering = false;
-    let pendingPage = null;
-
-    function showToast(msg){
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1300);
-    }
-
-    function setStatus(text){ statusPill.textContent = "Status: " + text; }
-
-    async function renderPage(num){
-      rendering = true;
-      setStatus("Rendering…");
-      const page = await pdfDoc.getPage(num);
-
-      // Fit to container width on mobile
-      const viewer = document.getElementById("viewer");
-      const viewport = page.getViewport({ scale: 1 });
-      const fitScale = Math.min((viewer.clientWidth - 32) / viewport.width, 2.2);
-      const usedScale = Math.max(scale, fitScale);
-
-      const vp = page.getViewport({ scale: usedScale });
-      canvas.width = Math.floor(vp.width);
-      canvas.height = Math.floor(vp.height);
-
-      const renderTask = page.render({ canvasContext: ctx, viewport: vp });
-      await renderTask.promise;
-
-      pageNumEl.textContent = num;
-      zoomLabelEl.textContent = Math.round(usedScale * 100) + "%";
-      rendering = false;
-      setStatus("Loaded");
-
-      if (pendingPage !== null){
-        const p = pendingPage;
-        pendingPage = null;
-        renderPage(p);
-      }
-    }
-
-    function queueRender(num){
-      if (rendering) pendingPage = num;
-      else renderPage(num);
-    }
-
-    function clampPage(n){
-      return Math.max(1, Math.min(n, pdfDoc.numPages));
-    }
-
-    // Buttons
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      if (!pdfDoc) return;
-      pageNum = clampPage(pageNum - 1);
-      queueRender(pageNum);
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      if (!pdfDoc) return;
-      pageNum = clampPage(pageNum + 1);
-      queueRender(pageNum);
-    });
-
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      scale = Math.max(0.6, scale - 0.15);
-      if (pdfDoc) queueRender(pageNum);
-    });
-
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      scale = Math.min(2.5, scale + 0.15);
-      if (pdfDoc) queueRender(pageNum);
-    });
-
-    document.getElementById("openBtn").addEventListener("click", () => {
-      window.open(PDF_URL, "_blank", "noopener");
-    });
-
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      const a = document.createElement("a");
-      a.href = PDF_URL;
-      a.download = "Sprign_saidhu.pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    });
+    document.getElementById("pdfFrame").src = GVIEW;
+    document.getElementById("openBtn").href = PDF_URL;
+    document.getElementById("downloadBtn").href = PDF_URL;
+    document.getElementById("plainLink").href = PDF_URL;
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(PDF_URL);
-        showToast("Link copied!");
+        alert("Link copied!");
       } catch {
-        const ta = document.createElement("textarea");
-        ta.value = PDF_URL;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-        showToast("Link copied!");
+        prompt("Copy this link:", PDF_URL);
       }
-    });
-
-    // Load PDF
-    (async function init(){
-      try{
-        setStatus("Loading…");
-        const loadingTask = pdfjsLib.getDocument({ url: PDF_URL });
-        pdfDoc = await loadingTask.promise;
-        pageCountEl.textContent = pdfDoc.numPages;
-        pageNum = 1;
-        await renderPage(pageNum);
-      } catch (e){
-        console.error(e);
-        setStatus("Failed — open in new tab");
-      }
-    })();
-
-    // Re-render on resize (rotation)
-    let resizeT;
-    window.addEventListener("resize", () => {
-      if (!pdfDoc) return;
-      clearTimeout(resizeT);
-      resizeT = setTimeout(() => queueRender(pageNum), 180);
     });
   </script>
 </body>
